@@ -35,24 +35,21 @@ execOp (x:xs) l | x == "sa" = execOp xs (sa l)
 
 actionHandling :: [String] -> Bool
 actionHandling [] = True
-actionHandling la@(x:xs) = if verifOp x then
-                                    actionHandling xs
-                                else
-                                    False
+actionHandling la@(x:xs) = verifOp x && actionHandling xs
 
 okKo :: [Int] -> Bool
+oKKo _ = Nothing
 okKo x = x == sort x
 
-pushSwap :: [String] -> ([Int], [Int]) -> ([Int], [Int])
-pushSwap (x:xs) list = execOp xs list
+--pushSwap :: [String] -> ([Int], [Int]) -> ([Int], [Int])
+--pushSwap (x:xs) list = execOp xs list
 
 
 mySorted :: ([Int], [Int]) -> IO ()
-mySorted (x, []) = if okKo x then
-                        putStrLn ("OK")
-                    else
-                        putStr ("KO: ") >>
-                        print x
+mySorted (x, y)
+  | myLength y > 0 = putStr "KO: " >> print (x, y)
+  | okKo x = putStrLn "OK"
+  | otherwise = putStr "KO: " >> print (x, y)
 
 main :: IO ()
 main = do

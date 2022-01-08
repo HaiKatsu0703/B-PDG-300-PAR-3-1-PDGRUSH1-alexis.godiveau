@@ -51,8 +51,9 @@ rra (x:xs, lb) = (myDrop (myLength (x:xs) - 1) (x:xs) ++
 
 rrb :: ([Int], [Int]) -> ([Int], [Int])
 rrb (la, []) = (la, [])
-rrb (la, x:xs) = (la, (myDrop (myLength (x:xs) - 1) (x:xs) ++
-                myTake (myLength (x:xs) - 1)  (x:xs)))
+rrb (la, x:xs) = (la, 
+ myDrop (myLength (x : xs) - 1) (x : xs)
+   ++ myTake (myLength (x : xs) - 1) (x : xs))
 
 rrr :: ([Int], [Int]) -> ([Int], [Int])
 rrr (la, lb) = rra (rrb(la, lb))
