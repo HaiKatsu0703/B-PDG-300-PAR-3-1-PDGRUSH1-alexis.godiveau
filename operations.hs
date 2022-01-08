@@ -29,3 +29,14 @@ pb ([], []) = ([], [])
 pb ([], lb) = ([], lb)
 pb (x:xs, []) = (xs, [x])
 pb (xa:xs, xb:yb) = (xs, xa:xb:yb)
+
+
+--myTestra :: [Int] -> [Int] -> [Int]
+--myTestra (z:zs) (x:xs)
+--    | myLength(z:zs) > 1 = myTestra (myTake myLength (z:zs) (z:zs), myDrop((myLength x:xs - 1) x:xs))
+--    | otherwise = z:(x:xs)
+--
+--ra :: ([Int], [Int]) -> ([Int], [Int])
+--ra ([], lb) = ([], lb)
+--ra ([x], lb) = ([x], lb)
+--ra (la, lb) = (myTestra (la la), lb)
