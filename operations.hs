@@ -12,8 +12,10 @@ sb (la, x:y:xs) = (la, y:x:xs)
 
 sc :: ([Int], [Int]) -> ([Int], [Int])
 sc ([], []) = ([], [])
-sc (la, [y]) = (la, [y])
-sc ([x], lb) = ([x], lb)
+sc (la, []) = sa (la, [])
+sc (la, [y]) = sa (la, [y])
+sc ([x], lb) = rb ([x], lb)
+sc ([], lb) = rb ([], lb)
 sc (xa:xb:xs, ya:yb:ys) = sa (sb(xa:xb:xs, ya:yb:ys))
 
 pa :: ([Int], [Int]) -> ([Int], [Int])
