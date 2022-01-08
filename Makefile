@@ -5,7 +5,7 @@
 ## Makefile
 ##
 
-SRC =	pushswap.hs
+SRC =	pushswap.hs	\
 
 CC = ghc
 

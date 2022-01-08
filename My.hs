@@ -19,3 +19,13 @@ myDrop n a
     | n > myLength a = []
     | n <= 0 = a
     | otherwise = myDrop (n - 1) (myTail a)
+
+myElem :: Eq a => a -> [a] -> Bool
+myElem _ [] = False
+myElem i z@(x:xs) = (i == x) || (myLength xs /= 0 && myElem i xs)
+
+myFst :: (a, b) -> a
+myFst (a, b) = a
+
+readInt :: String -> Int
+readInt n = read n :: Int
