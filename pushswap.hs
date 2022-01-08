@@ -51,7 +51,7 @@ mySorted :: ([Int], [Int]) -> IO ()
 mySorted (x, []) = if okKo x then
                         putStrLn ("OK")
                     else
-                        putStrLn ("KO") >>
+                        putStr ("KO: ") >>
                         print x
 
 main :: IO ()
