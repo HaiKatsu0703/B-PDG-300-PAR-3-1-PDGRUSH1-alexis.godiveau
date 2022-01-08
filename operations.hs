@@ -47,3 +47,13 @@ rr (la, []) = ra (la, [])
 rr (la, [y]) = (la, [y])
 rr ([x], lb) = ([x], lb)
 rr (xa:xb:xs, ya:yb:ys) = ra (rb(xa:xb:xs, ya:yb:ys))
+
+rra :: ([Int], [Int]) -> ([Int], [Int])
+rra ([], lb) = ([], lb)
+rra (x:xs, lb) = (myDrop (myLength (x:xs) - 1) (x:xs) ++
+                myTake (myLength (x:xs)- 1)  (x:xs), lb)
+
+rrb :: ([Int], [Int]) -> ([Int], [Int])
+rrb ([], lb) = ([], lb)
+rrb (x:xs, lb) = (myDrop (myLength (x:xs) - 1) (x:xs) ++
+                myTake (myLength (x:xs)- 1)  (x:xs), lb)
