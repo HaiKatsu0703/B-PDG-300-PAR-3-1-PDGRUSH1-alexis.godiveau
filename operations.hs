@@ -29,4 +29,11 @@ pb (x:xs, []) = (xs, [x])
 pb (xa:xs, xb:yb) = (xs, xa:xb:yb)
 
 ra :: ([Int], [Int]) -> ([Int], [Int])
+ra ([], lb) = ([], lb)
+ra ([x], lb) = ([x], lb)
 ra (x:xs, lb) = (xs ++ [x], lb)
+
+rb :: ([Int], [Int]) -> ([Int], [Int])
+rb (la, []) = (la, [])
+rb (la, [y]) = (la, [y])
+rb (la, y:ys) = (la, ys ++ [y])
