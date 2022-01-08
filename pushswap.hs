@@ -41,10 +41,6 @@ okKo :: [Int] -> Bool
 oKKo _ = Nothing
 okKo x = x == sort x
 
---pushSwap :: [String] -> ([Int], [Int]) -> ([Int], [Int])
---pushSwap (x:xs) list = execOp xs list
-
-
 mySorted :: ([Int], [Int]) -> IO ()
 mySorted (x, y)
   | myLength y > 0 = putStr "KO: " >> print (x, y)

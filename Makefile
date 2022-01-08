@@ -7,6 +7,9 @@
 
 SRC =	pushswap.hs	\
 
+OBJS =	*.hi \
+		*.o
+
 CC = ghc
 
 NAME = pushswap_checker
@@ -15,8 +18,7 @@ all:
 	${CC} ${SRC} -o ${NAME}
 
 clean:
-	${RM} *.hi
-	${RM} *.o
+	${RM} ${OBJS}
 
 fclean:	clean
 	${RM} ${NAME}
